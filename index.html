@@ -483,7 +483,7 @@ details[open] summary:after{
 
 .controls{
   display:grid;
-  grid-template-columns:1fr 1fr 1fr;
+  grid-template-columns:1fr 1fr;
   gap:7px;
   margin-top:18px;
 }
@@ -580,7 +580,7 @@ footer strong{
 /* =========================================================
    AGATHA: HEIST COMPANION
    PUBLIC VERSION: V.1.0
-   DEVELOPMENT PATCH: V.1.0.1
+   DEVELOPMENT PATCH: V.1.0.2
    ========================================================= */
 
 
@@ -984,18 +984,8 @@ const cayo = [
 
   {
     title:"Complete Heist",
-    intro:"Once the finale has been successfully completed, Agatha can begin your replay cooldown tracker.",
-    boxes:[
-      {
-        title:"Cooldown",
-        html:`
-          <p>
-            The cooldown tracker begins only after you press
-            <strong>FINISH HEIST</strong>.
-          </p>
-        `
-      }
-    ]
+    intro:"The finale is complete. Finish the heist when the game registers your successful completion.",
+    boxes:[]
   }
 
 ];
@@ -1067,7 +1057,7 @@ const casino = [
 
           <div class="tip">
             Preparation missions can be performed alone,
-            but the Casino finale requires multiple players.
+            but the Casino finale requires 2–4 players.
           </div>
         `
       }
@@ -1114,8 +1104,8 @@ const casino = [
           </p>
 
           <div class="tip">
-            This is particularly important for the Gruppe Sechs route
-            in The Big Con.
+            The Security Tunnel is especially useful when preparing
+            certain Big Con entry routes.
           </div>
         `
       },
@@ -1330,18 +1320,8 @@ const casino = [
 
   {
     title:"Complete Heist",
-    intro:"Once the finale succeeds, begin the Casino replay cooldown tracker.",
-    boxes:[
-      {
-        title:"Cooldown",
-        html:`
-          <p>
-            Agatha will begin the replay cooldown timer when you
-            press FINISH HEIST.
-          </p>
-        `
-      }
-    ]
+    intro:"The finale is complete. Finish the heist when the game registers your successful completion.",
+    boxes:[]
   }
 
 ];
@@ -1432,7 +1412,7 @@ const approaches = {
         </p>
 
         <div class="tip">
-          Gruppe Sechs is a popular beginner route when
+          Gruppe Sechs is a popular route when
           the Security Tunnel has been discovered.
         </div>
       `
@@ -1628,19 +1608,41 @@ function createCard(id,title,description){
 
             <div class="run-buttons">
 
-              <button
-                class="run-btn"
-                onclick="chooseRun(event,'${id}','Solo')"
-              >
-                SOLO
-              </button>
+              ${
+                id === "casino"
+                ?
+                `
+                <button
+                  class="run-btn"
+                  onclick="chooseRun(event,'${id}','Duo')"
+                >
+                  DUO
+                </button>
 
-              <button
-                class="run-btn"
-                onclick="chooseRun(event,'${id}','Group')"
-              >
-                GROUP
-              </button>
+                <button
+                  class="run-btn"
+                  onclick="chooseRun(event,'${id}','Group')"
+                >
+                  GROUP
+                </button>
+                `
+                :
+                `
+                <button
+                  class="run-btn"
+                  onclick="chooseRun(event,'${id}','Solo')"
+                >
+                  SOLO
+                </button>
+
+                <button
+                  class="run-btn"
+                  onclick="chooseRun(event,'${id}','Group')"
+                >
+                  GROUP
+                </button>
+                `
+              }
 
             </div>
 
@@ -1648,8 +1650,8 @@ function createCard(id,title,description){
               id==="casino"
               ?
               `<p>
-                The Casino finale requires multiple players,
-                but preparation can be done alone.
+                The Casino finale requires 2–4 players.
+                Preparations can be performed alone.
               </p>`
               :
               ``
@@ -1689,15 +1691,10 @@ function createCard(id,title,description){
             <div class="controls">
 
               <button
-                onclick="pauseCooldown('${id}')"
+                id="${id}-pauseResume"
+                onclick="togglePauseResume('${id}')"
               >
                 PAUSE
-              </button>
-
-              <button
-                onclick="resumeCooldown('${id}')"
-              >
-                RESUME
               </button>
 
               <button
@@ -2214,11 +2211,12 @@ function finishHeist(id){
     return;
   }
 
+
   /*
-   Current prototype cooldown values.
-   These are intentionally isolated here so
-   they can be updated independently after
-   game-mechanic verification.
+   Verified cooldown values:
+   Cayo Solo  = 3 in-game days = 144 real minutes.
+   Cayo Group = 1 in-game day = 48 real minutes.
+   Casino     = group heist cooldown = 48 real minutes.
   */
 
   let seconds;
@@ -2233,8 +2231,7 @@ function finishHeist(id){
   }
   else{
 
-    seconds =
-      60 * 60;
+    seconds = 48 * 60;
   }
 
 
@@ -2244,6 +2241,8 @@ function finishHeist(id){
 
   /*
    Remove tutorial completely.
+   The cooldown is intentionally revealed only
+   after FINISH HEIST is pressed.
   */
 
   document.getElementById(id+"-stage")
@@ -2266,6 +2265,21 @@ function finishHeist(id){
   document
     .getElementById(id+"-replay")
     .style.display = "none";
+
+
+  /*
+   Make sure the cooldown control starts
+   in the PAUSE state.
+  */
+
+  document
+    .getElementById(id+"-pauseResume")
+    .textContent = "PAUSE";
+
+
+  document
+    .getElementById(id+"-status")
+    .textContent = "Cooling down";
 
 
   /*
@@ -2315,6 +2329,17 @@ function finishHeist(id){
         document
           .getElementById(id+"-replay")
           .style.display = "block";
+
+
+        /*
+         Keep the cooldown controls visible,
+         but disable the pause/resume action
+         naturally through the cooldown check.
+        */
+
+        document
+          .getElementById(id+"-pauseResume")
+          .textContent = "PAUSE";
       }
 
     },1000);
@@ -2355,10 +2380,10 @@ function updateTimer(id){
 
 
 /* =========================================================
-   PAUSE
+   PAUSE / RESUME
    ========================================================= */
 
-function pauseCooldown(id){
+function togglePauseResume(id){
 
   if(
     state[id].cooldown === null ||
@@ -2367,32 +2392,36 @@ function pauseCooldown(id){
     return;
   }
 
-  state[id].paused = true;
+  state[id].paused =
+    !state[id].paused;
 
-  document
-    .getElementById(id+"-status")
-    .textContent = "PAUSED";
-}
+  const button =
+    document.getElementById(
+      id+"-pauseResume"
+    );
 
 
-/* =========================================================
-   RESUME
-   ========================================================= */
+  if(state[id].paused){
 
-function resumeCooldown(id){
+    button.textContent =
+      "RESUME";
 
-  if(
-    state[id].cooldown === null ||
-    state[id].cooldown <= 0
-  ){
-    return;
+    document
+      .getElementById(id+"-status")
+      .textContent =
+      "PAUSED";
+
   }
+  else{
 
-  state[id].paused = false;
+    button.textContent =
+      "PAUSE";
 
-  document
-    .getElementById(id+"-status")
-    .textContent = "Cooling down";
+    document
+      .getElementById(id+"-status")
+      .textContent =
+      "Cooling down";
+  }
 }
 
 
@@ -2445,6 +2474,10 @@ function stopCooldown(id){
     .getElementById(id+"-replay")
     .style.display = "none";
 
+  document
+    .getElementById(id+"-pauseResume")
+    .textContent = "PAUSE";
+
 
   state[id].open = true;
 
@@ -2495,6 +2528,11 @@ function newRun(id){
   document
     .getElementById(id+"-replay")
     .style.display = "none";
+
+  document
+    .getElementById(id+"-pauseResume")
+    .textContent = "PAUSE";
+
 
   state[id].open = true;
 
