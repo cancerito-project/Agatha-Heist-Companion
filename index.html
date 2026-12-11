@@ -2,445 +2,553 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 <title>Agatha: Heist Companion</title>
 
 <style>
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+}
 
 :root{
- --bg:#080808;
- --card:#141414;
- --card2:#1b1b1b;
- --line:#303030;
- --gold:#e4b94f;
- --green:#37d17d;
- --red:#ef5757;
- --blue:#62a8ff;
- --white:#f4f4f4;
- --muted:#969696;
+  --bg:#080808;
+  --panel:#141414;
+  --panel2:#1b1b1b;
+  --line:#303030;
+  --gold:#e4b94f;
+  --green:#37d17d;
+  --red:#ef5757;
+  --blue:#62a8ff;
+  --white:#f4f4f4;
+  --muted:#969696;
+}
+
+html{
+  scroll-behavior:smooth;
 }
 
 body{
- margin:0;
- background:
- radial-gradient(circle at top,#292929 0,#0c0c0c 42%,#050505 100%);
- color:var(--white);
- font-family:Arial,Helvetica,sans-serif;
- min-height:100vh;
-}
-
-.app{
- width:100%;
- max-width:720px;
- margin:auto;
- padding:18px 14px 45px;
-}
-
-header{
- text-align:center;
- padding:24px 8px 28px;
-}
-
-.brand{
- color:var(--gold);
- font-size:10px;
- font-weight:bold;
- letter-spacing:4px;
-}
-
-h1{
- margin:10px 0 6px;
- font-size:29px;
-}
-
-.tagline{
- color:var(--muted);
- font-size:13px;
-}
-
-.subtitle{
- color:#666;
- font-size:11px;
- margin-top:8px;
-}
-
-.heist{
- background:linear-gradient(145deg,#1b1b1b,#101010);
- border:1px solid var(--line);
- border-radius:17px;
- margin-bottom:15px;
- overflow:hidden;
- box-shadow:0 8px 25px #0008;
-}
-
-.heist-head{
- padding:18px;
- cursor:pointer;
-}
-
-.heist-title{
- font-size:20px;
- font-weight:bold;
-}
-
-.heist-desc{
- color:var(--muted);
- font-size:12px;
- margin-top:5px;
- line-height:1.5;
-}
-
-.progress{
- margin-top:15px;
-}
-
-.progress-row{
- display:flex;
- justify-content:space-between;
- color:var(--muted);
- font-size:10px;
- margin-bottom:6px;
-}
-
-.progress-track{
- height:6px;
- background:#303030;
- border-radius:10px;
- overflow:hidden;
-}
-
-.progress-bar{
- height:100%;
- width:0;
- background:linear-gradient(90deg,var(--gold),#ffe89a);
- transition:.35s;
-}
-
-.body{
- display:none;
- padding:0 16px 18px;
-}
-
-.body.open{
- display:block;
- animation:appear .25s ease;
-}
-
-@keyframes appear{
- from{opacity:0;transform:translateY(8px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-.screen{
- display:none;
-}
-
-.screen.active{
- display:block;
- animation:appear .3s ease;
-}
-
-.run{
- text-align:center;
- padding:12px 0 5px;
-}
-
-.run h2{
- font-size:21px;
- margin:8px 0;
-}
-
-.run p{
- color:var(--muted);
- font-size:13px;
- line-height:1.6;
-}
-
-.run-buttons{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
- margin-top:20px;
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at top,#292929 0,#0c0c0c 42%,#050505 100%);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
 }
 
 button{
- font-family:inherit;
- border:0;
- cursor:pointer;
- border-radius:11px;
- padding:14px;
- font-size:12px;
- font-weight:bold;
- transition:.15s;
+  font-family:inherit;
 }
 
-button:active{
- transform:scale(.98);
+.app{
+  width:100%;
+  max-width:720px;
+  margin:0 auto;
+  padding:18px 14px 45px;
 }
 
-.run-btn,
-.back-btn{
- background:#272727;
- color:white;
- border:1px solid #3b3b3b;
+header{
+  text-align:center;
+  padding:22px 8px 28px;
 }
 
-.run-btn:hover,
-.back-btn:hover{
- background:#333;
+.brand{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:4px;
 }
+
+h1{
+  margin:10px 0 6px;
+  font-size:29px;
+}
+
+.tagline{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.subtitle{
+  color:#666;
+  font-size:11px;
+  margin-top:8px;
+}
+
+/* HEIST CARDS */
+
+.heist{
+  background:linear-gradient(145deg,#1b1b1b,#101010);
+  border:1px solid var(--line);
+  border-radius:17px;
+  margin-bottom:15px;
+  overflow:hidden;
+  box-shadow:0 8px 25px #0008;
+}
+
+.heist-head{
+  padding:18px;
+  cursor:pointer;
+  user-select:none;
+}
+
+.heist-title{
+  font-size:20px;
+  font-weight:bold;
+}
+
+.heist-desc{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+  line-height:1.5;
+}
+
+.progress{
+  margin-top:15px;
+}
+
+.progress-row{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:6px;
+}
+
+.progress-track{
+  height:6px;
+  background:#303030;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress-bar{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--gold),#ffe89a);
+  transition:width .35s ease;
+}
+
+.body{
+  display:none;
+  padding:0 16px 18px;
+}
+
+.body.open{
+  display:block;
+}
+
+/* SCREENS */
+
+.screen{
+  display:none;
+}
+
+.screen.active{
+  display:block;
+  animation:screenIn .32s ease;
+}
+
+.screen.fade-out{
+  animation:screenOut .22s ease forwards;
+}
+
+@keyframes screenIn{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes screenOut{
+  from{
+    opacity:1;
+    transform:translateY(0);
+  }
+  to{
+    opacity:0;
+    transform:translateY(-8px);
+  }
+}
+
+/* RUN TYPE */
+
+.run{
+  text-align:center;
+  padding:12px 0 5px;
+}
+
+.run h2{
+  font-size:21px;
+  margin:8px 0;
+}
+
+.run p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+
+.run-buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:20px;
+}
+
+.run-btn{
+  background:#272727;
+  color:white;
+  border:1px solid #3b3b3b;
+  border-radius:11px;
+  padding:15px;
+  font-size:12px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.18s ease;
+}
+
+.run-btn:hover{
+  background:#333;
+}
+
+.run-btn:active{
+  transform:scale(.98);
+}
+
+/* STAGES */
 
 .stage-no{
- color:var(--gold);
- font-size:10px;
- letter-spacing:2px;
- margin-bottom:7px;
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:7px;
 }
 
 .stage-title{
- margin:0 0 9px;
- font-size:22px;
+  margin:0 0 9px;
+  font-size:22px;
+  line-height:1.25;
 }
 
 .stage-intro{
- color:#aaa;
- font-size:13px;
- line-height:1.65;
- margin-bottom:15px;
+  color:#aaa;
+  font-size:13px;
+  line-height:1.65;
+  margin-bottom:15px;
 }
 
+/* COLLAPSIBLE TUTORIAL */
+
 details{
- background:#111;
- border:1px solid var(--line);
- border-radius:11px;
- margin-bottom:9px;
- overflow:hidden;
+  background:#111;
+  border:1px solid var(--line);
+  border-radius:11px;
+  margin-bottom:9px;
+  overflow:hidden;
 }
 
 summary{
- list-style:none;
- cursor:pointer;
- padding:15px;
- font-size:13px;
- font-weight:bold;
- display:flex;
- justify-content:space-between;
- align-items:center;
+  list-style:none;
+  cursor:pointer;
+  padding:15px;
+  font-size:13px;
+  font-weight:bold;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
 }
 
 summary::-webkit-details-marker{
- display:none;
+  display:none;
 }
 
 summary:after{
- content:"+";
- color:#777;
- font-size:17px;
+  content:"+";
+  color:#777;
+  font-size:17px;
+  flex-shrink:0;
 }
 
 details[open] summary:after{
- content:"−";
+  content:"−";
 }
 
 .content{
- padding:0 15px 16px;
- color:#ccc;
- font-size:13px;
- line-height:1.7;
+  padding:0 15px 16px;
+  color:#ccc;
+  font-size:13px;
+  line-height:1.7;
 }
 
 .content p{
- margin:8px 0;
+  margin:8px 0;
 }
 
 .content ol,
 .content ul{
- padding-left:20px;
+  padding-left:20px;
 }
 
 .content li{
- margin-bottom:7px;
+  margin-bottom:7px;
 }
 
 .content h4{
- color:var(--gold);
- font-size:12px;
- margin:14px 0 5px;
+  color:var(--gold);
+  font-size:12px;
+  margin:14px 0 5px;
 }
 
 .required{
- border-left:3px solid var(--red);
- background:#211313;
- padding:11px;
- border-radius:6px;
- margin:10px 0;
+  border-left:3px solid var(--red);
+  background:#211313;
+  padding:11px;
+  border-radius:6px;
+  margin:10px 0;
 }
 
 .optional{
- border-left:3px solid var(--blue);
- background:#121b27;
- padding:11px;
- border-radius:6px;
- margin:10px 0;
+  border-left:3px solid var(--blue);
+  background:#121b27;
+  padding:11px;
+  border-radius:6px;
+  margin:10px 0;
 }
 
 .tip{
- border-left:3px solid var(--green);
- background:#112017;
- padding:11px;
- border-radius:6px;
- margin:10px 0;
+  border-left:3px solid var(--green);
+  background:#112017;
+  padding:11px;
+  border-radius:6px;
+  margin:10px 0;
 }
 
 .money{
- color:var(--gold);
- font-weight:bold;
+  color:var(--gold);
+  font-weight:bold;
 }
 
 .label{
- display:inline-block;
- font-size:9px;
- letter-spacing:1px;
- padding:3px 6px;
- border-radius:4px;
- margin-left:4px;
+  display:inline-block;
+  font-size:9px;
+  letter-spacing:1px;
+  padding:3px 6px;
+  border-radius:4px;
+  margin-left:4px;
+  vertical-align:middle;
 }
 
 .label.req{
- background:#4a1919;
- color:#ff8c8c;
+  background:#4a1919;
+  color:#ff8c8c;
 }
 
 .label.opt{
- background:#132b44;
- color:#7ebcff;
+  background:#132b44;
+  color:#7ebcff;
 }
 
+/* NAVIGATION */
+
 .navigation{
- display:flex;
- gap:9px;
- margin-top:17px;
+  display:flex;
+  gap:9px;
+  margin-top:17px;
 }
 
 .navigation button{
- flex:1;
+  flex:1;
+}
+
+.back-btn{
+  background:#272727;
+  color:white;
+  border:1px solid #3b3b3b;
+  border-radius:11px;
+  padding:14px;
+  font-size:12px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
 .next-btn{
- background:var(--green);
- color:#07150d;
+  background:var(--green);
+  color:#07150d;
+  border:0;
+  border-radius:11px;
+  padding:14px;
+  font-size:12px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.back-btn:active,
+.next-btn:active{
+  transform:scale(.98);
 }
 
 .finish-btn{
- width:100%;
- background:var(--gold);
- color:#171208;
- margin-top:15px;
+  width:100%;
+  background:var(--gold);
+  color:#171208;
+  border:0;
+  border-radius:11px;
+  padding:15px;
+  font-size:12px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:15px;
 }
 
+/* APPROACH */
+
 .approaches{
- display:grid;
- gap:10px;
+  display:grid;
+  gap:10px;
 }
 
 .approach{
- text-align:left;
- background:#202020;
- color:white;
- border:1px solid #383838;
- padding:15px;
+  width:100%;
+  text-align:left;
+  background:#202020;
+  color:white;
+  border:1px solid #383838;
+  border-radius:11px;
+  padding:15px;
+  cursor:pointer;
+  transition:.18s ease;
+}
+
+.approach:hover{
+  background:#292929;
+  border-color:#555;
+}
+
+.approach:active{
+  transform:scale(.985);
 }
 
 .approach strong{
- display:block;
- font-size:14px;
- margin-bottom:5px;
+  display:block;
+  font-size:14px;
+  margin-bottom:5px;
 }
 
 .approach small{
- color:#aaa;
- font-size:11px;
- line-height:1.5;
- font-weight:normal;
-}
-
-.approach.selected{
- background:#122219;
- border-color:var(--green);
+  color:#aaa;
+  font-size:11px;
+  line-height:1.5;
+  font-weight:normal;
 }
 
 .approach-note{
- text-align:center;
- color:#777;
- font-size:10px;
- margin:12px 0;
+  text-align:center;
+  color:#777;
+  font-size:10px;
+  margin:12px 0 0;
 }
 
+/* COOLDOWN */
+
 .cooldown{
- text-align:center;
- padding:15px 0 5px;
+  text-align:center;
+  padding:15px 0 5px;
 }
 
 .cool-label{
- color:#777;
- font-size:10px;
- letter-spacing:3px;
+  color:#777;
+  font-size:10px;
+  letter-spacing:3px;
 }
 
 .timer{
- font-size:38px;
- font-weight:bold;
- margin:10px 0 4px;
- letter-spacing:1px;
+  font-size:38px;
+  font-weight:bold;
+  margin:10px 0 4px;
+  letter-spacing:1px;
 }
 
 .status{
- color:var(--gold);
- font-size:11px;
+  color:var(--gold);
+  font-size:11px;
 }
 
 .controls{
- display:grid;
- grid-template-columns:1fr 1fr 1fr;
- gap:7px;
- margin-top:18px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:7px;
+  margin-top:18px;
 }
 
 .controls button{
- background:#282828;
- color:white;
+  background:#282828;
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:13px 6px;
+  font-size:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.controls button:active{
+  transform:scale(.97);
 }
 
 .controls .stop{
- color:var(--red);
+  color:var(--red);
 }
 
 .replay{
- display:none;
- width:100%;
- background:var(--green);
- color:#07150d;
- margin-top:12px;
+  display:none;
+  width:100%;
+  background:var(--green);
+  color:#07150d;
+  border:0;
+  border-radius:11px;
+  padding:14px;
+  font-size:12px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:12px;
 }
 
+/* FOOTER */
+
 footer{
- text-align:center;
- color:#555;
- font-size:9px;
- line-height:1.8;
- padding-top:25px;
+  text-align:center;
+  color:#555;
+  font-size:9px;
+  line-height:1.8;
+  padding-top:25px;
 }
 
 footer strong{
- color:#888;
+  color:#888;
 }
 
+/* MOBILE */
+
 @media(max-width:430px){
- .run-buttons{
-  grid-template-columns:1fr;
- }
+  .run-buttons{
+    grid-template-columns:1fr;
+  }
+
+  .stage-title{
+    font-size:21px;
+  }
+
+  .timer{
+    font-size:34px;
+  }
 }
 </style>
 </head>
@@ -450,19 +558,19 @@ footer strong{
 <div class="app">
 
 <header>
- <div class="brand">CANCERITO PRESENTS</div>
- <h1>Agatha: Heist Companion</h1>
- <div class="tagline">Your heist. Your pace. Your companion.</div>
- <div class="subtitle">GTA Online Tutorial & Tracker</div>
+  <div class="brand">CANCERITO PRESENTS</div>
+  <h1>Agatha: Heist Companion</h1>
+  <div class="tagline">Your heist. Your pace. Your companion.</div>
+  <div class="subtitle">GTA Online Tutorial & Tracker</div>
 </header>
 
 <div id="app"></div>
 
 <footer>
- <strong>Cancerito</strong><br>
- Fan-made GTA Online companion application.<br>
- Not affiliated with Rockstar Games.<br><br>
- Agatha: Heist Companion V.1.0
+  <strong>Cancerito</strong><br>
+  Fan-made GTA Online companion application.<br>
+  Not affiliated with Rockstar Games.<br><br>
+  Agatha: Heist Companion V.1.0
 </footer>
 
 </div>
@@ -470,722 +578,1193 @@ footer strong{
 <script>
 
 /* =========================================================
-   AGATHA: HEIST COMPANION V.1.0
+   AGATHA: HEIST COMPANION
+   PUBLIC VERSION: V.1.0
+   DEVELOPMENT PATCH: V.1.0.1
    ========================================================= */
 
-/* ---------- CAYO PERICO ---------- */
 
-const cayo=[
-{
- title:"Property & Requirements",
- intro:"Start here. This stage explains what you need before Cayo Perico can become available.",
- boxes:[
- {
-  title:"Meet Miguel Madrazo",
-  html:`
-  <p>Before purchasing the Kosatka, meet Miguel Madrazo at The Music Locker beneath the Diamond Casino.</p>
-  <ol>
-   <li>Travel to the Diamond Casino & Resort.</li>
-   <li>Enter The Music Locker.</li>
-   <li>Find Miguel Madrazo.</li>
-   <li>Watch the introductory meeting.</li>
-  </ol>
-  <div class="tip">After the meeting, the Kosatka becomes available through Warstock Cache & Carry.</div>
-  `
- },
- {
-  title:"Purchase the Kosatka",
-  html:`
-  <div class="required">
-   <strong>REQUIRED</strong><br><br>
-   Kosatka base price:
-   <span class="money">GTA$2,200,000</span>
-  </div>
-  <ol>
-   <li>Open your phone.</li>
-   <li>Select Internet.</li>
-   <li>Open Warstock Cache & Carry.</li>
-   <li>Find the Kosatka.</li>
-   <li>Purchase it.</li>
-  </ol>
-  <p>Additional submarine upgrades are not required to unlock the heist.</p>
-  `
- },
- {
-  title:"Pay the Heist Setup Cost",
-  html:`
-  <div class="required">
-   <strong>REQUIRED</strong><br><br>
-   Cayo Perico setup fee:
-   <span class="money">GTA$100,000</span>
-  </div>
-  <p>The setup fee is separate from the submarine purchase.</p>
-  `
- },
- {
-  title:"Access the Planning Screen",
-  html:`
-  <ol>
-   <li>Request your Kosatka through the Interaction Menu.</li>
-   <li>Enter the submarine.</li>
-   <li>Meet Pavel during the introductory sequence.</li>
-   <li>Go to the planning screen.</li>
-   <li>Start the Cayo Perico Heist.</li>
-  </ol>
-  `
- }
- ]
-},
-{
- title:"Gather Intel",
- intro:"Reconnaissance is where you learn the island layout, discover the primary target and unlock useful entry options.",
- boxes:[
- {
-  title:"Start Gather Intel",
-  html:`
-  <ol>
-   <li>Use the Kosatka planning screen.</li>
-   <li>Select Gather Intel.</li>
-   <li>Travel to Los Santos International Airport.</li>
-   <li>Take the Velum.</li>
-   <li>Fly to Cayo Perico.</li>
-  </ol>
-  `
- },
- {
-  title:"Reach the Communications Tower",
-  html:`
-  <p>After reaching the island, follow the mission route toward the Communications Tower.</p>
-  <ol>
-   <li>Leave the airport area.</li>
-   <li>Follow the island route toward the tower.</li>
-   <li>Use cover when necessary.</li>
-   <li>Reach the signal box near the tower.</li>
-  </ol>
-  <div class="tip">The tower lets you access the island's security camera network.</div>
-  `
- },
- {
-  title:"Hack the Signal Box",
-  html:`
-  <ol>
-   <li>Interact with the signal box.</li>
-   <li>Complete the hacking puzzle.</li>
-   <li>Access the camera system.</li>
-  </ol>
-  <p>Once connected, cycle through the available camera feeds.</p>
-  `
- },
- {
-  title:"Find the Primary Target",
-  html:`
-  <p>Search the compound camera feeds until you identify the primary target.</p>
-  <p>The target you discover determines some of the preparation equipment you will need later.</p>
-  `
- },
- {
-  title:"Scope the Drainage Tunnel",
-  html:`
-  <p>Swim around the southern side of the compound and locate the submerged drainage tunnel.</p>
-  <ol>
-   <li>Leave the compound area.</li>
-   <li>Enter the water.</li>
-   <li>Swim toward the compound wall.</li>
-   <li>Locate the underwater tunnel.</li>
-   <li>Photograph it when prompted.</li>
-  </ol>
-  <div class="tip">Finding the drainage tunnel unlocks the Cutting Torch preparation.</div>
-  `
- },
- {
-  title:'Secondary Locations <span class="label opt">OPTIONAL</span>',
-  html:`
-  <div class="optional">
-   <strong>OPTIONAL</strong>
-  </div>
-  <p>You may photograph additional locations and discover:</p>
-  <ul>
-   <li>Secondary loot.</li>
-   <li>Guard clothing.</li>
-   <li>Supply trucks.</li>
-   <li>Grappling equipment.</li>
-   <li>Bolt cutters.</li>
-   <li>Additional entry points.</li>
-  </ul>
-  <p>These discoveries can give you more options during the finale.</p>
-  `
- }
- ]
-},
-{
- title:"Required Preparations",
- intro:"Return to the Kosatka and complete the preparations required for your planned route.",
- boxes:[
- {
-  title:"Approach Vehicle",
-  html:`
-  <div class="required"><strong>REQUIRED</strong></div>
-  <p>Select one approach vehicle and complete its preparation.</p>
-  <p>You do not need to complete every vehicle preparation.</p>
-  `
- },
- {
-  title:"Weapon Loadout",
-  html:`
-  <div class="required"><strong>REQUIRED</strong></div>
-  <p>Select a weapon loadout and complete the corresponding preparation mission.</p>
-  <p>Suppressors can be purchased for <span class="money">GTA$5,000</span>.</p>
-  `
- },
- {
-  title:"Fingerprint Cloner",
-  html:`
-  <div class="required"><strong>REQUIRED</strong></div>
-  <p>Complete the Fingerprint Cloner preparation.</p>
-  <ol>
-   <li>Start the preparation from the Kosatka.</li>
-   <li>Travel to the marked location.</li>
-   <li>Locate the device.</li>
-   <li>Complete the mission.</li>
-   <li>Return the equipment.</li>
-  </ol>
-  `
- },
- {
-  title:"Target-Specific Equipment",
-  html:`
-  <div class="required"><strong>REQUIRED — DEPENDS ON TARGET</strong></div>
-  <p>The required preparation depends on the primary target.</p>
-  <h4>Safe Code</h4>
-  <p>Used for targets stored in a safe.</p>
-  <h4>Plasma Cutter</h4>
-  <p>Used when the primary target is inside a display case.</p>
-  `
- },
- {
-  title:"Cutting Torch",
-  html:`
-  <div class="required"><strong>REQUIRED FOR DRAINAGE TUNNEL METHOD</strong></div>
-  <p>If you intend to enter through the drainage tunnel, complete the Cutting Torch preparation.</p>
-  `
- },
- {
-  title:'Disruption Missions <span class="label opt">OPTIONAL</span>',
-  html:`
-  <div class="optional"><strong>OPTIONAL</strong></div>
-  <p>Disruption missions weaken enemy security.</p>
-  <ul>
-   <li>Weapons disruption.</li>
-   <li>Armor disruption.</li>
-   <li>Air support disruption.</li>
-  </ul>
-  <p>They are not required to launch the finale.</p>
-  `
- }
- ]
-},
-{
- title:"Finale Preparation",
- intro:"Check your route before launching the finale.",
- boxes:[
- {
-  title:"Review Entry Point",
-  html:`<p>Choose the entry point that matches your intended route and completed preparations.</p>`
- },
- {
-  title:"Review Escape Route",
-  html:`<p>Decide how you will leave the compound and island after collecting the target.</p>`
- },
- {
-  title:"Final Equipment Check",
-  html:`
-  <ul>
-   <li>Approach vehicle completed.</li>
-   <li>Weapon loadout completed.</li>
-   <li>Fingerprint Cloner completed.</li>
-   <li>Correct target equipment completed.</li>
-   <li>Entry equipment completed.</li>
-  </ul>
-  `
- }
- ]
-},
-{
- title:"Finale Walkthrough",
- intro:"Execute the plan. Follow the objectives and avoid unnecessary complications.",
- boxes:[
- {
-  title:"Infiltrate",
-  html:`<p>Use your selected approach vehicle and reach the island using the planned infiltration method.</p>`
- },
- {
-  title:"Enter the Compound",
-  html:`<p>Use your selected entrance and required equipment.</p>`
- },
- {
-  title:"Reach the Office / Basement",
-  html:`<p>Use the Fingerprint Cloner where required and follow the access route to the secure area.</p>`
- },
- {
-  title:"Collect the Primary Target",
-  html:`<p>Use the target-specific equipment and secure the primary target.</p>`
- },
- {
-  title:'Secondary Loot <span class="label opt">OPTIONAL</span>',
-  html:`<div class="optional"><strong>OPTIONAL</strong></div><p>Collect additional loot if your route and carrying capacity make it worthwhile.</p>`
- },
- {
-  title:"Escape",
-  html:`<p>Leave the compound and follow the escape objective until the game registers the successful finale completion.</p>`
- }
- ]
-},
-{
- title:"Complete Heist",
- intro:"Once the finale has been successfully completed, Agatha can begin your replay cooldown tracker.",
- boxes:[
- {
-  title:"Cooldown",
-  html:`
-  <p>The replay cooldown depends on the player count.</p>
-  <ul>
-   <li>Solo: 144 minutes.</li>
-   <li>Group: 48 minutes.</li>
-  </ul>
-  `
- }
- ]
-}
+/* =========================================================
+   CAYO PERICO
+   ========================================================= */
+
+const cayo = [
+
+  {
+    title:"Property & Requirements",
+    intro:"Start here. This stage explains what you need before Cayo Perico can become available.",
+    boxes:[
+      {
+        title:"Meet Miguel Madrazo",
+        html:`
+          <p>Before purchasing the Kosatka, meet Miguel Madrazo at The Music Locker beneath the Diamond Casino.</p>
+
+          <ol>
+            <li>Travel to the Diamond Casino & Resort.</li>
+            <li>Enter The Music Locker.</li>
+            <li>Find Miguel Madrazo.</li>
+            <li>Watch the introductory meeting.</li>
+          </ol>
+
+          <div class="tip">
+            After the meeting, the Kosatka becomes available through Warstock Cache & Carry.
+          </div>
+        `
+      },
+
+      {
+        title:"Purchase the Kosatka",
+        html:`
+          <div class="required">
+            <strong>REQUIRED</strong><br><br>
+            Kosatka base price:
+            <span class="money">GTA$2,200,000</span>
+          </div>
+
+          <ol>
+            <li>Open your phone.</li>
+            <li>Select Internet.</li>
+            <li>Open Warstock Cache & Carry.</li>
+            <li>Find the Kosatka.</li>
+            <li>Purchase it.</li>
+          </ol>
+
+          <p>Additional submarine upgrades are not required to unlock the heist.</p>
+        `
+      },
+
+      {
+        title:"Pay the Heist Setup Cost",
+        html:`
+          <div class="required">
+            <strong>REQUIRED</strong><br><br>
+            Cayo Perico setup fee:
+            <span class="money">GTA$100,000</span>
+          </div>
+
+          <p>The setup fee is separate from the submarine purchase.</p>
+        `
+      },
+
+      {
+        title:"Access the Planning Screen",
+        html:`
+          <ol>
+            <li>Request your Kosatka through the Interaction Menu.</li>
+            <li>Enter the submarine.</li>
+            <li>Meet Pavel during the introductory sequence.</li>
+            <li>Go to the planning screen.</li>
+            <li>Start the Cayo Perico Heist.</li>
+          </ol>
+        `
+      }
+    ]
+  },
+
+  {
+    title:"Gather Intel",
+    intro:"Reconnaissance is where you learn the island layout, discover the primary target and unlock useful entry options.",
+    boxes:[
+      {
+        title:"Start Gather Intel",
+        html:`
+          <ol>
+            <li>Use the Kosatka planning screen.</li>
+            <li>Select Gather Intel.</li>
+            <li>Travel to Los Santos International Airport.</li>
+            <li>Take the Velum.</li>
+            <li>Fly to Cayo Perico.</li>
+          </ol>
+        `
+      },
+
+      {
+        title:"Reach the Communications Tower",
+        html:`
+          <p>After reaching the island, follow the route toward the Communications Tower.</p>
+
+          <ol>
+            <li>Leave the airport area.</li>
+            <li>Follow the island route toward the tower.</li>
+            <li>Use cover when necessary.</li>
+            <li>Reach the signal box near the tower.</li>
+          </ol>
+
+          <div class="tip">
+            The tower lets you access the island's security camera network.
+          </div>
+        `
+      },
+
+      {
+        title:"Hack the Signal Box",
+        html:`
+          <ol>
+            <li>Interact with the signal box.</li>
+            <li>Complete the hacking puzzle.</li>
+            <li>Access the camera system.</li>
+          </ol>
+
+          <p>Once connected, cycle through the available camera feeds.</p>
+        `
+      },
+
+      {
+        title:"Find the Primary Target",
+        html:`
+          <p>Search the compound camera feeds until you identify the primary target.</p>
+
+          <p>
+            The target you discover determines some of the preparation equipment
+            you will need later.
+          </p>
+        `
+      },
+
+      {
+        title:"Scope the Drainage Tunnel",
+        html:`
+          <p>
+            Swim around the southern side of the compound and locate the
+            submerged drainage tunnel.
+          </p>
+
+          <ol>
+            <li>Leave the compound area.</li>
+            <li>Enter the water.</li>
+            <li>Swim toward the compound wall.</li>
+            <li>Locate the underwater tunnel.</li>
+            <li>Photograph it when prompted.</li>
+          </ol>
+
+          <div class="tip">
+            Finding the drainage tunnel unlocks the Cutting Torch preparation.
+          </div>
+        `
+      },
+
+      {
+        title:'Secondary Locations <span class="label opt">OPTIONAL</span>',
+        html:`
+          <div class="optional">
+            <strong>OPTIONAL</strong>
+          </div>
+
+          <p>You may photograph additional locations and discover:</p>
+
+          <ul>
+            <li>Secondary loot.</li>
+            <li>Guard clothing.</li>
+            <li>Supply trucks.</li>
+            <li>Grappling equipment.</li>
+            <li>Bolt cutters.</li>
+            <li>Additional entry points.</li>
+          </ul>
+
+          <p>These discoveries can give you more options during the finale.</p>
+        `
+      }
+    ]
+  },
+
+  {
+    title:"Required Preparations",
+    intro:"Return to the Kosatka and complete the preparations required for your planned route.",
+    boxes:[
+      {
+        title:"Approach Vehicle",
+        html:`
+          <div class="required">
+            <strong>REQUIRED</strong>
+          </div>
+
+          <p>
+            Select one approach vehicle and complete its preparation.
+          </p>
+
+          <p>
+            You do not need to complete every vehicle preparation.
+          </p>
+        `
+      },
+
+      {
+        title:"Weapon Loadout",
+        html:`
+          <div class="required">
+            <strong>REQUIRED</strong>
+          </div>
+
+          <p>
+            Select a weapon loadout and complete the corresponding preparation mission.
+          </p>
+
+          <p>
+            Suppressors can be purchased for
+            <span class="money">GTA$5,000</span>.
+          </p>
+        `
+      },
+
+      {
+        title:"Fingerprint Cloner",
+        html:`
+          <div class="required">
+            <strong>REQUIRED</strong>
+          </div>
+
+          <p>Complete the Fingerprint Cloner preparation.</p>
+
+          <ol>
+            <li>Start the preparation from the Kosatka.</li>
+            <li>Travel to the marked location.</li>
+            <li>Locate the device.</li>
+            <li>Complete the mission.</li>
+            <li>Return the equipment.</li>
+          </ol>
+        `
+      },
+
+      {
+        title:"Target-Specific Equipment",
+        html:`
+          <div class="required">
+            <strong>REQUIRED — DEPENDS ON TARGET</strong>
+          </div>
+
+          <h4>Safe Code</h4>
+          <p>Used for targets stored in a safe.</p>
+
+          <h4>Plasma Cutter</h4>
+          <p>Used when the primary target is inside a display case.</p>
+        `
+      },
+
+      {
+        title:"Cutting Torch",
+        html:`
+          <div class="required">
+            <strong>REQUIRED FOR DRAINAGE TUNNEL METHOD</strong>
+          </div>
+
+          <p>
+            If you intend to enter through the drainage tunnel,
+            complete the Cutting Torch preparation.
+          </p>
+        `
+      },
+
+      {
+        title:'Disruption Missions <span class="label opt">OPTIONAL</span>',
+        html:`
+          <div class="optional">
+            <strong>OPTIONAL</strong>
+          </div>
+
+          <p>Disruption missions weaken enemy security.</p>
+
+          <ul>
+            <li>Weapons disruption.</li>
+            <li>Armor disruption.</li>
+            <li>Air support disruption.</li>
+          </ul>
+
+          <p>They are not required to launch the finale.</p>
+        `
+      }
+    ]
+  },
+
+  {
+    title:"Finale Preparation",
+    intro:"Check your route before launching the finale.",
+    boxes:[
+      {
+        title:"Review Entry Point",
+        html:`
+          <p>
+            Choose the entry point that matches your intended route
+            and completed preparations.
+          </p>
+        `
+      },
+
+      {
+        title:"Review Escape Route",
+        html:`
+          <p>
+            Decide how you will leave the compound and island after
+            collecting the target.
+          </p>
+        `
+      },
+
+      {
+        title:"Final Equipment Check",
+        html:`
+          <ul>
+            <li>Approach vehicle completed.</li>
+            <li>Weapon loadout completed.</li>
+            <li>Fingerprint Cloner completed.</li>
+            <li>Correct target equipment completed.</li>
+            <li>Entry equipment completed.</li>
+          </ul>
+        `
+      }
+    ]
+  },
+
+  {
+    title:"Finale Walkthrough",
+    intro:"Execute the plan. Follow the objectives and avoid unnecessary complications.",
+    boxes:[
+      {
+        title:"Infiltrate",
+        html:`
+          <p>
+            Use your selected approach vehicle and reach the island
+            using the planned infiltration method.
+          </p>
+        `
+      },
+
+      {
+        title:"Enter the Compound",
+        html:`
+          <p>
+            Use your selected entrance and required equipment.
+          </p>
+        `
+      },
+
+      {
+        title:"Reach the Office / Basement",
+        html:`
+          <p>
+            Use the Fingerprint Cloner where required and follow the
+            access route to the secure area.
+          </p>
+        `
+      },
+
+      {
+        title:"Collect the Primary Target",
+        html:`
+          <p>
+            Use the target-specific equipment and secure the primary target.
+          </p>
+        `
+      },
+
+      {
+        title:'Secondary Loot <span class="label opt">OPTIONAL</span>',
+        html:`
+          <div class="optional">
+            <strong>OPTIONAL</strong>
+          </div>
+
+          <p>
+            Collect additional loot if your route and carrying capacity
+            make it worthwhile.
+          </p>
+        `
+      },
+
+      {
+        title:"Escape",
+        html:`
+          <p>
+            Leave the compound and follow the escape objective until
+            the game registers the successful finale completion.
+          </p>
+        `
+      }
+    ]
+  },
+
+  {
+    title:"Complete Heist",
+    intro:"Once the finale has been successfully completed, Agatha can begin your replay cooldown tracker.",
+    boxes:[
+      {
+        title:"Cooldown",
+        html:`
+          <p>
+            The cooldown tracker begins only after you press
+            <strong>FINISH HEIST</strong>.
+          </p>
+        `
+      }
+    ]
+  }
+
 ];
 
 
-/* ---------- CASINO ---------- */
+/* =========================================================
+   DIAMOND CASINO
+   ========================================================= */
 
-const casino=[
-{
- title:"Arcade & Requirements",
- intro:"The Diamond Casino Heist begins with an Arcade.",
- boxes:[
- {
-  title:"Purchase an Arcade",
-  html:`
-  <div class="required">
-   <strong>REQUIRED</strong><br><br>
-   Cheapest Arcade base price:
-   <span class="money">GTA$1,235,000</span>
-  </div>
-  <ol>
-   <li>Open your phone.</li>
-   <li>Internet.</li>
-   <li>Maze Bank Foreclosures.</li>
-   <li>Select an Arcade.</li>
-   <li>Purchase it.</li>
-  </ol>
-  <p>Other Arcade locations cost more but may be more convenient.</p>
-  `
- },
- {
-  title:"Casino Heist Setup Fee",
-  html:`
-  <div class="required">
-   <strong>REQUIRED</strong><br><br>
-   Setup fee:
-   <span class="money">GTA$25,000</span>
-  </div>
-  `
- },
- {
-  title:"Set Up the Arcade",
-  html:`
-  <ol>
-   <li>Travel to your Arcade.</li>
-   <li>Enter the property.</li>
-   <li>Complete the initial Arcade setup.</li>
-   <li>Access the basement planning area.</li>
-  </ol>
-  `
- },
- {
-  title:"Player Requirement",
-  html:`
-  <p>You must be registered as a VIP, CEO or MC President to host the heist.</p>
-  <div class="tip">Preparation missions can be performed alone, but the Casino finale requires multiple players.</div>
-  `
- }
- ]
-},
-{
- title:"Scope Out the Casino",
- intro:"Reconnaissance unlocks information that affects your available routes.",
- boxes:[
- {
-  title:"Start Scope Out",
-  html:`<ol><li>Go to your Arcade.</li><li>Access the planning board.</li><li>Select Scope Out Casino.</li><li>Travel to the Diamond Casino.</li></ol>`
- },
- {
-  title:"Discover Access Points",
-  html:`
-  <p>Photograph useful entrances and access locations.</p>
-  <ul>
-   <li>Main entrance.</li>
-   <li>Staff entrance.</li>
-   <li>Roof.</li>
-   <li>Helipad.</li>
-   <li>Security tunnel.</li>
-   <li>Sewer tunnel.</li>
-  </ul>
-  `
- },
- {
-  title:"Security Tunnel",
-  html:`
-  <p>Locate and photograph the Security Tunnel beneath the racetrack.</p>
-  <div class="tip">This is particularly important for the Gruppe Sechs route in The Big Con.</div>
-  `
- },
- {
-  title:'Additional Points of Interest <span class="label opt">OPTIONAL</span>',
-  html:`
-  <div class="optional"><strong>OPTIONAL</strong></div>
-  <p>Photograph additional security information and useful locations.</p>
-  `
- }
- ]
-},
-{
- title:"Vault Contents",
- intro:"Determine what is inside the vault before choosing your final strategy.",
- boxes:[
- {
-  title:"Start Vault Contents",
-  html:`<p>Return to the Arcade planning board and select Vault Contents.</p>`
- },
- {
-  title:"Locate the Security Guard",
-  html:`<p>Follow the mission instructions and use the SecuroServ application to identify the required phone target.</p>`
- },
- {
-  title:"Identify the Vault Contents",
-  html:`<p>Use the Sightseer application and available security camera feeds to identify the contents.</p>`
- },
- {
-  title:"Return to Arcade",
-  html:`<p>Complete the mission and return to the planning board.</p>`
- }
- ]
-},
-{
- title:"General Preparations",
- intro:"Complete the preparations that support your chosen crew and finale.",
- boxes:[
- {
-  title:"Gunman",
-  html:`<p>Select a gunman. The choice affects the weapons available and the percentage taken from the final payout.</p>`
- },
- {
-  title:"Driver",
-  html:`<p>Select a driver. The choice affects the getaway vehicles and crew percentage.</p>`
- },
- {
-  title:"Hacker",
-  html:`<p>Select a hacker. A better hacker generally provides more time inside the vault.</p>`
- },
- {
-  title:"Vault Keycards",
-  html:`
-  <div class="required"><strong>REQUIRED</strong></div>
-  <p>Complete the Vault Keycards preparation to obtain the cards needed for vault access.</p>
-  `
- },
- {
-  title:"Unmarked Weapons",
-  html:`<p>Complete the preparation associated with your chosen gunman.</p>`
- },
- {
-  title:"Getaway Vehicles",
-  html:`<p>Complete the preparation associated with your chosen driver.</p>`
- },
- {
-  title:"Hacking Device",
-  html:`<p>Complete the preparation associated with your chosen hacker.</p>`
- },
- {
-  title:'Security / Disruption Preparations <span class="label opt">OPTIONAL</span>',
-  html:`
-  <div class="optional"><strong>OPTIONAL</strong></div>
-  <p>Examples include Duggan Shipments, Patrol Routes and Security Intel.</p>
-  `
- }
- ]
-},
+const casino = [
 
-{
- title:"Choose Your Approach",
- intro:"Choose your approach. Your selection immediately opens the dedicated preparation tutorial.",
- type:"approach"
-},
+  {
+    title:"Arcade & Requirements",
+    intro:"The Diamond Casino Heist begins with an Arcade.",
+    boxes:[
+      {
+        title:"Purchase an Arcade",
+        html:`
+          <div class="required">
+            <strong>REQUIRED</strong><br><br>
+            Cheapest Arcade base price:
+            <span class="money">GTA$1,235,000</span>
+          </div>
 
-{
- title:"Approach Preparations",
- intro:"Complete the preparations required by your selected approach.",
- type:"branch"
-},
+          <ol>
+            <li>Open your phone.</li>
+            <li>Select Internet.</li>
+            <li>Open Maze Bank Foreclosures.</li>
+            <li>Select an Arcade.</li>
+            <li>Purchase it.</li>
+          </ol>
 
-{
- title:"Casino Finale",
- intro:"Execute the route you prepared.",
- boxes:[
- {
-  title:"Enter the Casino",
-  html:`<p>Follow the route and disguise strategy associated with your chosen approach.</p>`
- },
- {
-  title:"Reach the Vault",
-  html:`<p>Use your approach-specific equipment and access method to reach the vault.</p>`
- },
- {
-  title:"Collect the Loot",
-  html:`<p>Collect the available vault contents while managing your remaining time.</p>`
- },
- {
-  title:"Escape",
-  html:`<p>Leave the casino, lose the wanted level and deliver the loot to the buyer.</p>`
- }
- ]
-},
+          <p>
+            Other Arcade locations cost more but may be more convenient.
+          </p>
+        `
+      },
 
-{
- title:"Complete Heist",
- intro:"Once the finale succeeds, begin the Casino replay cooldown tracker.",
- boxes:[
- {
-  title:"Cooldown",
-  html:`<p>Agatha will begin the replay cooldown timer when you press FINISH HEIST.</p>`
- }
- ]
-}
+      {
+        title:"Casino Heist Setup Fee",
+        html:`
+          <div class="required">
+            <strong>REQUIRED</strong><br><br>
+            Setup fee:
+            <span class="money">GTA$25,000</span>
+          </div>
+        `
+      },
+
+      {
+        title:"Set Up the Arcade",
+        html:`
+          <ol>
+            <li>Travel to your Arcade.</li>
+            <li>Enter the property.</li>
+            <li>Complete the initial Arcade setup.</li>
+            <li>Access the basement planning area.</li>
+          </ol>
+        `
+      },
+
+      {
+        title:"Player Requirement",
+        html:`
+          <p>
+            You must be registered as a VIP, CEO or MC President
+            to host the heist.
+          </p>
+
+          <div class="tip">
+            Preparation missions can be performed alone,
+            but the Casino finale requires multiple players.
+          </div>
+        `
+      }
+    ]
+  },
+
+  {
+    title:"Scope Out the Casino",
+    intro:"Reconnaissance unlocks information that affects your available routes.",
+    boxes:[
+      {
+        title:"Start Scope Out",
+        html:`
+          <ol>
+            <li>Go to your Arcade.</li>
+            <li>Access the planning board.</li>
+            <li>Select Scope Out Casino.</li>
+            <li>Travel to the Diamond Casino.</li>
+          </ol>
+        `
+      },
+
+      {
+        title:"Discover Access Points",
+        html:`
+          <p>Photograph useful entrances and access locations.</p>
+
+          <ul>
+            <li>Main entrance.</li>
+            <li>Staff entrance.</li>
+            <li>Roof.</li>
+            <li>Helipad.</li>
+            <li>Security tunnel.</li>
+            <li>Sewer tunnel.</li>
+          </ul>
+        `
+      },
+
+      {
+        title:"Security Tunnel",
+        html:`
+          <p>
+            Locate and photograph the Security Tunnel beneath the racetrack.
+          </p>
+
+          <div class="tip">
+            This is particularly important for the Gruppe Sechs route
+            in The Big Con.
+          </div>
+        `
+      },
+
+      {
+        title:'Additional Points of Interest <span class="label opt">OPTIONAL</span>',
+        html:`
+          <div class="optional">
+            <strong>OPTIONAL</strong>
+          </div>
+
+          <p>
+            Photograph additional security information and useful locations.
+          </p>
+        `
+      }
+    ]
+  },
+
+  {
+    title:"Vault Contents",
+    intro:"Determine what is inside the vault before choosing your final strategy.",
+    boxes:[
+      {
+        title:"Start Vault Contents",
+        html:`
+          <p>
+            Return to the Arcade planning board and select Vault Contents.
+          </p>
+        `
+      },
+
+      {
+        title:"Locate the Security Guard",
+        html:`
+          <p>
+            Follow the mission instructions and use the SecuroServ
+            application to identify the required phone target.
+          </p>
+        `
+      },
+
+      {
+        title:"Identify the Vault Contents",
+        html:`
+          <p>
+            Use the Sightseer application and available security camera
+            feeds to identify the contents.
+          </p>
+        `
+      },
+
+      {
+        title:"Return to Arcade",
+        html:`
+          <p>
+            Complete the mission and return to the planning board.
+          </p>
+        `
+      }
+    ]
+  },
+
+  {
+    title:"General Preparations",
+    intro:"Complete the preparations that support your chosen crew and finale.",
+    boxes:[
+      {
+        title:"Gunman",
+        html:`
+          <p>
+            Select a gunman. The choice affects the weapons available
+            and the percentage taken from the final payout.
+          </p>
+        `
+      },
+
+      {
+        title:"Driver",
+        html:`
+          <p>
+            Select a driver. The choice affects the getaway vehicles
+            and crew percentage.
+          </p>
+        `
+      },
+
+      {
+        title:"Hacker",
+        html:`
+          <p>
+            Select a hacker. A better hacker generally provides
+            more time inside the vault.
+          </p>
+        `
+      },
+
+      {
+        title:"Vault Keycards",
+        html:`
+          <div class="required">
+            <strong>REQUIRED</strong>
+          </div>
+
+          <p>
+            Complete the Vault Keycards preparation to obtain the cards
+            needed for vault access.
+          </p>
+        `
+      },
+
+      {
+        title:"Unmarked Weapons",
+        html:`
+          <p>
+            Complete the preparation associated with your chosen gunman.
+          </p>
+        `
+      },
+
+      {
+        title:"Getaway Vehicles",
+        html:`
+          <p>
+            Complete the preparation associated with your chosen driver.
+          </p>
+        `
+      },
+
+      {
+        title:"Hacking Device",
+        html:`
+          <p>
+            Complete the preparation associated with your chosen hacker.
+          </p>
+        `
+      },
+
+      {
+        title:'Security / Disruption Preparations <span class="label opt">OPTIONAL</span>',
+        html:`
+          <div class="optional">
+            <strong>OPTIONAL</strong>
+          </div>
+
+          <p>
+            Examples include Duggan Shipments, Patrol Routes
+            and Security Intel.
+          </p>
+        `
+      }
+    ]
+  },
+
+  {
+    title:"Choose Your Approach",
+    intro:"Choose your approach. Your selection immediately opens the dedicated preparation tutorial.",
+    type:"approach"
+  },
+
+  {
+    title:"Approach Preparations",
+    intro:"Complete the preparations required by your selected approach.",
+    type:"branch"
+  },
+
+  {
+    title:"Casino Finale",
+    intro:"Execute the route you prepared.",
+    boxes:[
+      {
+        title:"Enter the Casino",
+        html:`
+          <p>
+            Follow the route and disguise strategy associated
+            with your chosen approach.
+          </p>
+        `
+      },
+
+      {
+        title:"Reach the Vault",
+        html:`
+          <p>
+            Use your approach-specific equipment and access method
+            to reach the vault.
+          </p>
+        `
+      },
+
+      {
+        title:"Collect the Loot",
+        html:`
+          <p>
+            Collect the available vault contents while managing
+            your remaining time.
+          </p>
+        `
+      },
+
+      {
+        title:"Escape",
+        html:`
+          <p>
+            Leave the casino, lose the wanted level and deliver
+            the loot to the buyer.
+          </p>
+        `
+      }
+    ]
+  },
+
+  {
+    title:"Complete Heist",
+    intro:"Once the finale succeeds, begin the Casino replay cooldown tracker.",
+    boxes:[
+      {
+        title:"Cooldown",
+        html:`
+          <p>
+            Agatha will begin the replay cooldown timer when you
+            press FINISH HEIST.
+          </p>
+        `
+      }
+    ]
+  }
+
 ];
 
 
-/* ---------- CASINO APPROACHES ---------- */
+/* =========================================================
+   CASINO APPROACHES
+   ========================================================= */
 
-const approaches={
+const approaches = {
 
-"Aggressive":[
- {
-  title:"Thermal Charges",
-  html:`
-  <div class="required"><strong>REQUIRED</strong></div>
-  <p>Prepare Thermal Charges for the Aggressive route.</p>
-  <ol>
-   <li>Start the preparation from the Arcade.</li>
-   <li>Travel to the marked location.</li>
-   <li>Acquire the thermal charges.</li>
-   <li>Complete the escape objective.</li>
-   <li>Return the equipment.</li>
-  </ol>
-  `
- },
- {
-  title:"Vault Explosives",
-  html:`
-  <div class="required"><strong>REQUIRED</strong></div>
-  <p>Obtain the explosives needed for direct vault entry.</p>
-  `
- },
- {
-  title:'Reinforced Armor <span class="label opt">OPTIONAL</span>',
-  html:`<div class="optional"><strong>OPTIONAL</strong></div><p>Provides additional protection during the finale.</p>`
- },
- {
-  title:'Tunnel Boring Machine <span class="label opt">OPTIONAL</span>',
-  html:`<div class="optional"><strong>OPTIONAL</strong></div><p>Provides an alternative entry option when applicable.</p>`
- }
-],
+  "Aggressive":[
 
-"Big Con":[
- {
-  title:"Entry Disguise",
-  html:`
-  <div class="required"><strong>REQUIRED — CHOOSE A ROUTE</strong></div>
-  <p>Prepare an entry disguise such as Gruppe Sechs, Bugstars, Maintenance or another available route.</p>
-  <div class="tip">Gruppe Sechs is a popular beginner route when the Security Tunnel has been discovered.</div>
-  `
- },
- {
-  title:"Vault Drills",
-  html:`
-  <div class="required"><strong>REQUIRED</strong></div>
-  <p>Complete the Vault Drills preparation and deliver the drills to the Arcade.</p>
-  `
- },
- {
-  title:'NOOSE Exit Disguise <span class="label opt">OPTIONAL</span>',
-  html:`<div class="optional"><strong>OPTIONAL</strong></div><p>Provides an alternative exit disguise.</p>`
- },
- {
-  title:'Firefighter Exit Disguise <span class="label opt">OPTIONAL</span>',
-  html:`<div class="optional"><strong>OPTIONAL</strong></div><p>Provides another exit disguise option.</p>`
- }
-],
+    {
+      title:"Thermal Charges",
+      html:`
+        <div class="required">
+          <strong>REQUIRED</strong>
+        </div>
 
-"Silent & Sneaky":[
- {
-  title:"Nano Drones",
-  html:`
-  <div class="required"><strong>REQUIRED</strong></div>
-  <p>Complete the Nano Drones preparation.</p>
-  `
- },
- {
-  title:"Vault Lasers",
-  html:`
-  <div class="required"><strong>REQUIRED</strong></div>
-  <p>Complete the Vault Lasers preparation.</p>
-  `
- },
- {
-  title:'EMP Device <span class="label opt">OPTIONAL</span>',
-  html:`<div class="optional"><strong>OPTIONAL</strong></div><p>The EMP can temporarily disable casino electricity and assist with stealth.</p>`
- },
- {
-  title:'Infiltration Suits <span class="label opt">OPTIONAL</span>',
-  html:`<div class="optional"><strong>OPTIONAL</strong></div><p>Provides additional infiltration options.</p>`
- }
-]
+        <p>
+          Prepare Thermal Charges for the Aggressive route.
+        </p>
+
+        <ol>
+          <li>Start the preparation from the Arcade.</li>
+          <li>Travel to the marked location.</li>
+          <li>Acquire the thermal charges.</li>
+          <li>Complete the escape objective.</li>
+          <li>Return the equipment.</li>
+        </ol>
+      `
+    },
+
+    {
+      title:"Vault Explosives",
+      html:`
+        <div class="required">
+          <strong>REQUIRED</strong>
+        </div>
+
+        <p>
+          Obtain the explosives needed for direct vault entry.
+        </p>
+      `
+    },
+
+    {
+      title:'Reinforced Armor <span class="label opt">OPTIONAL</span>',
+      html:`
+        <div class="optional">
+          <strong>OPTIONAL</strong>
+        </div>
+
+        <p>
+          Provides additional protection during the finale.
+        </p>
+      `
+    },
+
+    {
+      title:'Tunnel Boring Machine <span class="label opt">OPTIONAL</span>',
+      html:`
+        <div class="optional">
+          <strong>OPTIONAL</strong>
+        </div>
+
+        <p>
+          Provides an alternative entry option when applicable.
+        </p>
+      `
+    }
+
+  ],
+
+  "Big Con":[
+
+    {
+      title:"Entry Disguise",
+      html:`
+        <div class="required">
+          <strong>REQUIRED — CHOOSE A ROUTE</strong>
+        </div>
+
+        <p>
+          Prepare an entry disguise such as Gruppe Sechs,
+          Bugstars, Maintenance or another available route.
+        </p>
+
+        <div class="tip">
+          Gruppe Sechs is a popular beginner route when
+          the Security Tunnel has been discovered.
+        </div>
+      `
+    },
+
+    {
+      title:"Vault Drills",
+      html:`
+        <div class="required">
+          <strong>REQUIRED</strong>
+        </div>
+
+        <p>
+          Complete the Vault Drills preparation and deliver
+          the drills to the Arcade.
+        </p>
+      `
+    },
+
+    {
+      title:'NOOSE Exit Disguise <span class="label opt">OPTIONAL</span>',
+      html:`
+        <div class="optional">
+          <strong>OPTIONAL</strong>
+        </div>
+
+        <p>
+          Provides an alternative exit disguise.
+        </p>
+      `
+    },
+
+    {
+      title:'Firefighter Exit Disguise <span class="label opt">OPTIONAL</span>',
+      html:`
+        <div class="optional">
+          <strong>OPTIONAL</strong>
+        </div>
+
+        <p>
+          Provides another exit disguise option.
+        </p>
+      `
+    }
+
+  ],
+
+  "Silent & Sneaky":[
+
+    {
+      title:"Nano Drones",
+      html:`
+        <div class="required">
+          <strong>REQUIRED</strong>
+        </div>
+
+        <p>
+          Complete the Nano Drones preparation.
+        </p>
+      `
+    },
+
+    {
+      title:"Vault Lasers",
+      html:`
+        <div class="required">
+          <strong>REQUIRED</strong>
+        </div>
+
+        <p>
+          Complete the Vault Lasers preparation.
+        </p>
+      `
+    },
+
+    {
+      title:'EMP Device <span class="label opt">OPTIONAL</span>',
+      html:`
+        <div class="optional">
+          <strong>OPTIONAL</strong>
+        </div>
+
+        <p>
+          The EMP can temporarily disable casino electricity
+          and assist with stealth.
+        </p>
+      `
+    },
+
+    {
+      title:'Infiltration Suits <span class="label opt">OPTIONAL</span>',
+      html:`
+        <div class="optional">
+          <strong>OPTIONAL</strong>
+        </div>
+
+        <p>
+          Provides additional infiltration options.
+        </p>
+      `
+    }
+
+  ]
 
 };
 
 
 /* =========================================================
-   APPLICATION STATE
+   STATE
    ========================================================= */
 
-const state={
- cayo:{
-  open:false,
-  run:null,
-  stage:-1,
-  cooldown:null,
-  paused:false,
-  interval:null
- },
- casino:{
-  open:false,
-  run:null,
-  stage:-1,
-  approach:null,
-  cooldown:null,
-  paused:false,
-  interval:null
- }
+const state = {
+
+  cayo:{
+    open:false,
+    run:null,
+    stage:-1,
+    cooldown:null,
+    paused:false,
+    interval:null
+  },
+
+  casino:{
+    open:false,
+    run:null,
+    stage:-1,
+    approach:null,
+    cooldown:null,
+    paused:false,
+    interval:null
+  }
+
 };
 
 
 /* =========================================================
-   UI
+   CREATE HEIST CARDS
    ========================================================= */
 
 function createCard(id,title,description){
 
- return `
- <section class="heist">
+  return `
+    <section class="heist">
 
-  <div class="heist-head" onclick="toggle('${id}')">
+      <div
+        class="heist-head"
+        onclick="toggleHeist('${id}')"
+      >
 
-   <div class="heist-title">${title}</div>
-   <div class="heist-desc">${description}</div>
+        <div class="heist-title">
+          ${title}
+        </div>
 
-   <div class="progress">
+        <div class="heist-desc">
+          ${description}
+        </div>
 
-    <div class="progress-row">
-     <span>Progress</span>
-     <span id="${id}-percent">0%</span>
-    </div>
+        <div class="progress">
 
-    <div class="progress-track">
-     <div class="progress-bar" id="${id}-bar"></div>
-    </div>
+          <div class="progress-row">
+            <span>Progress</span>
+            <span id="${id}-percent">0%</span>
+          </div>
 
-   </div>
+          <div class="progress-track">
+            <div
+              class="progress-bar"
+              id="${id}-bar"
+            ></div>
+          </div>
 
-  </div>
+        </div>
 
-  <div class="body" id="${id}-body">
+      </div>
 
-   <div class="screen active" id="${id}-run">
+      <div
+        class="body"
+        id="${id}-body"
+      >
 
-    <div class="run">
-     <h2>Choose Run Type</h2>
-     <p>Select the run type you are planning.</p>
+        <div
+          class="screen active"
+          id="${id}-run"
+        >
 
-     <div class="run-buttons">
-      <button class="run-btn" onclick="chooseRun('${id}','Solo')">SOLO</button>
-      <button class="run-btn" onclick="chooseRun('${id}','Group')">GROUP</button>
-     </div>
+          <div class="run">
 
-     ${id==="casino"
-      ?`<p>The Casino finale requires a group, but preparation can be done alone.</p>`
-      :""}
+            <h2>Choose Run Type</h2>
 
-    </div>
+            <p>
+              Select the run type you are planning.
+            </p>
 
-   </div>
+            <div class="run-buttons">
 
-   <div id="${id}-stage"></div>
+              <button
+                class="run-btn"
+                onclick="chooseRun(event,'${id}','Solo')"
+              >
+                SOLO
+              </button>
 
-   <div class="screen" id="${id}-cooldown">
+              <button
+                class="run-btn"
+                onclick="chooseRun(event,'${id}','Group')"
+              >
+                GROUP
+              </button>
 
-    <div class="cooldown">
+            </div>
 
-     <div class="cool-label">HEIST COOLDOWN</div>
+            ${
+              id==="casino"
+              ?
+              `<p>
+                The Casino finale requires multiple players,
+                but preparation can be done alone.
+              </p>`
+              :
+              ``
+            }
 
-     <div class="timer" id="${id}-timer">00:00:00</div>
+          </div>
 
-     <div class="status" id="${id}-status">Cooling down</div>
+        </div>
 
-     <div class="controls">
-      <button onclick="pause('${id}')">PAUSE</button>
-      <button onclick="resume('${id}')">RESUME</button>
-      <button class="stop" onclick="stopCooldown('${id}')">STOP</button>
-     </div>
+        <div id="${id}-stage"></div>
 
-     <button class="replay"
-      id="${id}-replay"
-      onclick="newRun('${id}')">
-      START NEW RUN
-     </button>
+        <div
+          class="screen"
+          id="${id}-cooldown"
+        >
 
-    </div>
+          <div class="cooldown">
 
-   </div>
+            <div class="cool-label">
+              HEIST COOLDOWN
+            </div>
 
-  </div>
- </section>
- `;
+            <div
+              class="timer"
+              id="${id}-timer"
+            >
+              00:00:00
+            </div>
+
+            <div
+              class="status"
+              id="${id}-status"
+            >
+              Cooling down
+            </div>
+
+            <div class="controls">
+
+              <button
+                onclick="pauseCooldown('${id}')"
+              >
+                PAUSE
+              </button>
+
+              <button
+                onclick="resumeCooldown('${id}')"
+              >
+                RESUME
+              </button>
+
+              <button
+                class="stop"
+                onclick="stopCooldown('${id}')"
+              >
+                STOP
+              </button>
+
+            </div>
+
+            <button
+              class="replay"
+              id="${id}-replay"
+              onclick="newRun('${id}')"
+            >
+              START NEW RUN
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+  `;
 }
 
 
-document.getElementById("app").innerHTML=
- createCard(
-  "cayo",
-  "Cayo Perico Heist",
-  "Island reconnaissance, preparations, finale and cooldown."
- )+
- createCard(
-  "casino",
-  "Diamond Casino Heist",
-  "Arcade setup, approach selection, preparations, finale and cooldown."
- );
+document.getElementById("app").innerHTML =
+  createCard(
+    "cayo",
+    "Cayo Perico Heist",
+    "Island reconnaissance, preparations, finale and cooldown."
+  )
+  +
+  createCard(
+    "casino",
+    "Diamond Casino Heist",
+    "Arcade setup, approach selection, preparations, finale and cooldown."
+  );
 
 
-function toggle(id){
+/* =========================================================
+   HEIST CARD OPEN / CLOSE
+   ========================================================= */
 
- state[id].open=!state[id].open;
+function toggleHeist(id){
 
- document
-  .getElementById(id+"-body")
-  .classList.toggle("open",state[id].open);
+  /*
+   Do not allow the user to reopen/change run type
+   while a cooldown is active.
+  */
+
+  if(state[id].cooldown !== null){
+    return;
+  }
+
+  state[id].open = !state[id].open;
+
+  document
+    .getElementById(id+"-body")
+    .classList.toggle(
+      "open",
+      state[id].open
+    );
 }
 
 
@@ -1193,228 +1772,397 @@ function toggle(id){
    RUN TYPE
    ========================================================= */
 
-function chooseRun(id,type){
+function chooseRun(event,id,type){
 
- state[id].run=type;
- state[id].stage=0;
+  event.stopPropagation();
 
- document
-  .getElementById(id+"-run")
-  .classList.remove("active");
+  state[id].run = type;
+  state[id].stage = 0;
 
- render(id);
+  const runScreen =
+    document.getElementById(id+"-run");
+
+  /*
+   Smooth transition from run selection
+   into Stage 1.
+  */
+
+  runScreen.classList.add("fade-out");
+
+  setTimeout(()=>{
+
+    runScreen.classList.remove("active");
+    runScreen.classList.remove("fade-out");
+
+    renderStage(id);
+
+  },220);
 }
 
 
 /* =========================================================
-   STAGES
+   GET STAGES
    ========================================================= */
 
-function stages(id){
- return id==="cayo"?cayo:casino;
-}
+function getStages(id){
 
-
-function render(id){
-
- const list=stages(id);
- const s=state[id].stage;
-
- if(s<0)return;
-
- const current=list[s];
-
- let content="";
-
- if(current.type==="approach"){
-  content=renderApproach();
- }
- else if(current.type==="branch"){
-  content=renderBranch();
- }
- else{
-  content=current.boxes.map(b=>`
-   <details>
-    <summary>${b.title}</summary>
-    <div class="content">${b.html}</div>
-   </details>
-  `).join("");
- }
-
- let navigation="";
-
- if(current.type==="approach"){
-
-  navigation=`
-   <div class="navigation">
-    <button class="back-btn" onclick="back('${id}')">BACK</button>
-   </div>
-  `;
-
- }
- else if(s===list.length-1){
-
-  navigation=`
-   <div class="navigation">
-    <button class="back-btn" onclick="back('${id}')">BACK</button>
-   </div>
-   <button class="finish-btn" onclick="finish('${id}')">
-    FINISH HEIST
-   </button>
-  `;
-
- }
- else{
-
-  navigation=`
-   <div class="navigation">
-    <button class="back-btn" onclick="back('${id}')">BACK</button>
-    <button class="next-btn" onclick="next('${id}')">NEXT</button>
-   </div>
-  `;
-
- }
-
- document.getElementById(id+"-stage").innerHTML=`
-  <div class="screen active">
-
-   <div class="stage-no">
-    STAGE ${s+1} OF ${list.length}
-   </div>
-
-   <h2 class="stage-title">
-    ${current.type==="branch"
-      ?state.casino.approach+" Preparations"
-      :current.title}
-   </h2>
-
-   <div class="stage-intro">${current.intro}</div>
-
-   ${content}
-
-   ${navigation}
-
-  </div>
- `;
-
- updateProgress(id);
+  return id === "cayo"
+    ? cayo
+    : casino;
 }
 
 
 /* =========================================================
-   CASINO APPROACH
+   RENDER CURRENT STAGE
+   ========================================================= */
+
+function renderStage(id){
+
+  const list = getStages(id);
+  const index = state[id].stage;
+
+  if(index < 0){
+    return;
+  }
+
+  const current = list[index];
+
+  let content = "";
+
+  if(current.type === "approach"){
+
+    content = renderApproach();
+
+  }
+  else if(current.type === "branch"){
+
+    content = renderApproachBranch();
+
+  }
+  else{
+
+    content =
+      current.boxes
+        .map(box => `
+          <details>
+
+            <summary>
+              ${box.title}
+            </summary>
+
+            <div class="content">
+              ${box.html}
+            </div>
+
+          </details>
+        `)
+        .join("");
+  }
+
+
+  let navigation = "";
+
+
+  /*
+   APPROACH STAGE
+   ----------------
+   No NEXT button.
+   The approach itself is the proceeding action.
+  */
+
+  if(current.type === "approach"){
+
+    navigation = `
+      <div class="navigation">
+
+        <button
+          class="back-btn"
+          onclick="goBack('${id}')"
+        >
+          BACK
+        </button>
+
+      </div>
+    `;
+  }
+
+
+  /*
+   FINAL STAGE
+  */
+
+  else if(index === list.length - 1){
+
+    navigation = `
+      <div class="navigation">
+
+        <button
+          class="back-btn"
+          onclick="goBack('${id}')"
+        >
+          BACK
+        </button>
+
+      </div>
+
+      <button
+        class="finish-btn"
+        onclick="finishHeist('${id}')"
+      >
+        FINISH HEIST
+      </button>
+    `;
+  }
+
+
+  /*
+   NORMAL STAGE
+  */
+
+  else{
+
+    navigation = `
+      <div class="navigation">
+
+        <button
+          class="back-btn"
+          onclick="goBack('${id}')"
+        >
+          BACK
+        </button>
+
+        <button
+          class="next-btn"
+          onclick="goNext('${id}')"
+        >
+          NEXT
+        </button>
+
+      </div>
+    `;
+  }
+
+
+  document.getElementById(id+"-stage").innerHTML = `
+
+    <div class="screen active">
+
+      <div class="stage-no">
+        STAGE ${index + 1} OF ${list.length}
+      </div>
+
+      <h2 class="stage-title">
+        ${
+          current.type === "branch"
+          ? state.casino.approach + " Preparations"
+          : current.title
+        }
+      </h2>
+
+      <div class="stage-intro">
+        ${current.intro}
+      </div>
+
+      ${content}
+
+      ${navigation}
+
+    </div>
+
+  `;
+
+  updateProgress(id);
+}
+
+
+/* =========================================================
+   APPROACH SELECTION
    ========================================================= */
 
 function renderApproach(){
 
- return `
- <div class="approaches">
+  return `
 
-  <button class="approach"
-   onclick="chooseApproach('Aggressive')">
+    <div class="approaches">
 
-   <strong>Aggressive</strong>
-   <small>
-    Direct combat route using explosives and heavy equipment.
-   </small>
+      <button
+        class="approach"
+        onclick="chooseApproach(event,'Aggressive')"
+      >
 
-  </button>
+        <strong>Aggressive</strong>
 
-  <button class="approach"
-   onclick="chooseApproach('Big Con')">
+        <small>
+          Direct combat route using explosives
+          and heavy equipment.
+        </small>
 
-   <strong>The Big Con</strong>
-   <small>
-    Use disguises and deception to move through the casino.
-   </small>
-
-  </button>
-
-  <button class="approach"
-   onclick="chooseApproach('Silent & Sneaky')">
-
-   <strong>Silent & Sneaky</strong>
-   <small>
-    Use stealth, security equipment and careful movement.
-   </small>
-
-  </button>
-
- </div>
-
- <div class="approach-note">
-  Selecting an approach automatically continues to its tutorial.
- </div>
- `;
-}
+      </button>
 
 
-function renderBranch(){
+      <button
+        class="approach"
+        onclick="chooseApproach(event,'Big Con')"
+      >
 
- const selected=state.casino.approach;
+        <strong>The Big Con</strong>
 
- if(!selected)return "";
+        <small>
+          Use disguises and deception to move
+          through the casino.
+        </small>
 
- return approaches[selected].map(b=>`
-  <details>
-   <summary>${b.title}</summary>
-   <div class="content">${b.html}</div>
-  </details>
- `).join("");
-}
+      </button>
 
 
-function chooseApproach(name){
+      <button
+        class="approach"
+        onclick="chooseApproach(event,'Silent & Sneaky')"
+      >
 
- state.casino.approach=name;
+        <strong>Silent & Sneaky</strong>
 
- /*
-  Stage 5 = approach selection.
-  Stage 6 = approach-specific preparation.
+        <small>
+          Use stealth, security equipment
+          and careful movement.
+        </small>
 
-  The selection itself is the proceeding action.
- */
- state.casino.stage=5;
+      </button>
 
- render("casino");
+    </div>
+
+    <div class="approach-note">
+      Selecting an approach automatically continues
+      to its dedicated preparation stage.
+    </div>
+
+  `;
 }
 
 
 /* =========================================================
-   NAVIGATION
+   APPROACH BRANCH
    ========================================================= */
 
-function next(id){
+function renderApproachBranch(){
 
- if(state[id].stage<stages(id).length-1){
-  state[id].stage++;
-  render(id);
- }
+  const selected =
+    state.casino.approach;
+
+  if(!selected){
+    return `
+      <div class="tip">
+        Choose an approach first.
+      </div>
+    `;
+  }
+
+  return approaches[selected]
+    .map(box => `
+
+      <details>
+
+        <summary>
+          ${box.title}
+        </summary>
+
+        <div class="content">
+          ${box.html}
+        </div>
+
+      </details>
+
+    `)
+    .join("");
 }
 
 
-function back(id){
+/* =========================================================
+   CHOOSE APPROACH
+   ========================================================= */
 
- if(state[id].stage>0){
+function chooseApproach(event,name){
 
-  state[id].stage--;
+  event.stopPropagation();
 
-  render(id);
+  state.casino.approach = name;
 
- }else{
+  /*
+   Casino stages:
+   0 = Arcade
+   1 = Scope Out
+   2 = Vault Contents
+   3 = General Preparations
+   4 = Choose Approach
+   5 = Approach Preparations
+   6 = Finale
+   7 = Complete
+  */
 
-  state[id].stage=-1;
+  state.casino.stage = 5;
 
-  document
-   .getElementById(id+"-run")
-   .classList.add("active");
+  renderStage("casino");
+}
 
-  document
-   .getElementById(id+"-stage")
-   .innerHTML="";
 
-  updateProgress(id);
- }
+/* =========================================================
+   NEXT
+   ========================================================= */
+
+function goNext(id){
+
+  const list = getStages(id);
+
+  if(
+    state[id].stage >= 0 &&
+    state[id].stage < list.length - 1
+  ){
+
+    state[id].stage++;
+
+    renderStage(id);
+  }
+}
+
+
+/* =========================================================
+   BACK
+   ========================================================= */
+
+function goBack(id){
+
+  const current = state[id].stage;
+
+  /*
+   From Stage 1, BACK returns to Run Type.
+  */
+
+  if(current === 0){
+
+    state[id].stage = -1;
+
+    document.getElementById(id+"-stage").innerHTML = "";
+
+    document
+      .getElementById(id+"-run")
+      .classList.add("active");
+
+    updateProgress(id);
+
+    return;
+  }
+
+
+  /*
+   Normal BACK.
+  */
+
+  if(current > 0){
+
+    state[id].stage--;
+
+    renderStage(id);
+  }
 }
 
 
@@ -1424,191 +2172,339 @@ function back(id){
 
 function updateProgress(id){
 
- const s=state[id].stage;
- const total=stages(id).length;
+  const current =
+    state[id].stage;
 
- let percent=0;
+  const total =
+    getStages(id).length;
 
- if(s>=0){
-  percent=Math.round(((s+1)/total)*100);
- }
+  let percent = 0;
 
- document.getElementById(id+"-percent").textContent=
-  percent+"%";
+  /*
+   Run Type selection itself does NOT count as progress.
+  */
 
- document.getElementById(id+"-bar").style.width=
-  percent+"%";
+  if(current >= 0){
+
+    percent =
+      Math.round(
+        ((current + 1) / total) * 100
+      );
+  }
+
+  document.getElementById(id+"-percent")
+    .textContent = percent + "%";
+
+  document.getElementById(id+"-bar")
+    .style.width = percent + "%";
 }
 
 
 /* =========================================================
-   COOLDOWN
+   FINISH HEIST
    ========================================================= */
 
-function finish(id){
+function finishHeist(id){
 
- if(state[id].cooldown!==null)return;
+  /*
+   Prevent duplicate finish actions.
+  */
 
- let seconds;
-
- if(id==="cayo"){
-  seconds=(state[id].run==="Solo"?144:48)*60;
- }else{
-  seconds=60*60;
- }
-
- state[id].cooldown=seconds;
- state[id].paused=false;
-
- document
-  .getElementById(id+"-stage")
-  .innerHTML="";
-
- document
-  .getElementById(id+"-cooldown")
-  .classList.add("active");
-
- document
-  .getElementById(id+"-replay")
-  .style.display="none";
-
- updateTimer(id);
-
- state[id].interval=setInterval(()=>{
-
-  if(state[id].paused)return;
-
-  if(state[id].cooldown>0){
-   state[id].cooldown--;
-   updateTimer(id);
+  if(state[id].cooldown !== null){
+    return;
   }
 
-  if(state[id].cooldown<=0){
+  /*
+   Current prototype cooldown values.
+   These are intentionally isolated here so
+   they can be updated independently after
+   game-mechanic verification.
+  */
 
-   clearInterval(state[id].interval);
-   state[id].interval=null;
+  let seconds;
 
-   document
-    .getElementById(id+"-status")
-    .textContent="READY";
+  if(id === "cayo"){
 
-   document
+    seconds =
+      state[id].run === "Solo"
+      ? 144 * 60
+      : 48 * 60;
+
+  }
+  else{
+
+    seconds =
+      60 * 60;
+  }
+
+
+  state[id].cooldown = seconds;
+  state[id].paused = false;
+
+
+  /*
+   Remove tutorial completely.
+  */
+
+  document.getElementById(id+"-stage")
+    .innerHTML = "";
+
+  document
+    .getElementById(id+"-run")
+    .classList.remove("active");
+
+
+  /*
+   Activate cooldown screen.
+  */
+
+  document
+    .getElementById(id+"-cooldown")
+    .classList.add("active");
+
+
+  document
     .getElementById(id+"-replay")
-    .style.display="block";
-  }
+    .style.display = "none";
 
- },1000);
+
+  /*
+   Prevent accidental reopening.
+  */
+
+  state[id].open = true;
+
+
+  updateTimer(id);
+
+
+  /*
+   Start timer.
+  */
+
+  state[id].interval =
+    setInterval(()=>{
+
+      if(state[id].paused){
+        return;
+      }
+
+      if(state[id].cooldown > 0){
+
+        state[id].cooldown--;
+
+        updateTimer(id);
+      }
+
+
+      if(state[id].cooldown <= 0){
+
+        clearInterval(
+          state[id].interval
+        );
+
+        state[id].interval = null;
+
+        state[id].cooldown = 0;
+
+        document
+          .getElementById(id+"-status")
+          .textContent = "READY";
+
+
+        document
+          .getElementById(id+"-replay")
+          .style.display = "block";
+      }
+
+    },1000);
 }
 
+
+/* =========================================================
+   TIMER
+   ========================================================= */
 
 function updateTimer(id){
 
- let t=Math.max(0,state[id].cooldown||0);
+  const total =
+    Math.max(
+      0,
+      state[id].cooldown || 0
+    );
 
- const h=Math.floor(t/3600);
- const m=Math.floor((t%3600)/60);
- const s=t%60;
+  const hours =
+    Math.floor(total / 3600);
 
- document.getElementById(id+"-timer").textContent=
-  String(h).padStart(2,"0")+":"+
-  String(m).padStart(2,"0")+":"+
-  String(s).padStart(2,"0");
+  const minutes =
+    Math.floor(
+      (total % 3600) / 60
+    );
+
+  const seconds =
+    total % 60;
+
+  document.getElementById(id+"-timer")
+    .textContent =
+      String(hours).padStart(2,"0")
+      + ":"
+      + String(minutes).padStart(2,"0")
+      + ":"
+      + String(seconds).padStart(2,"0");
 }
 
 
-function pause(id){
+/* =========================================================
+   PAUSE
+   ========================================================= */
 
- if(state[id].cooldown===null)return;
+function pauseCooldown(id){
 
- if(state[id].cooldown<=0)return;
+  if(
+    state[id].cooldown === null ||
+    state[id].cooldown <= 0
+  ){
+    return;
+  }
 
- state[id].paused=true;
+  state[id].paused = true;
 
- document
-  .getElementById(id+"-status")
-  .textContent="PAUSED";
+  document
+    .getElementById(id+"-status")
+    .textContent = "PAUSED";
 }
 
 
-function resume(id){
+/* =========================================================
+   RESUME
+   ========================================================= */
 
- if(state[id].cooldown===null)return;
+function resumeCooldown(id){
 
- if(state[id].cooldown<=0)return;
+  if(
+    state[id].cooldown === null ||
+    state[id].cooldown <= 0
+  ){
+    return;
+  }
 
- state[id].paused=false;
+  state[id].paused = false;
 
- document
-  .getElementById(id+"-status")
-  .textContent="Cooling down";
+  document
+    .getElementById(id+"-status")
+    .textContent = "Cooling down";
 }
 
+
+/* =========================================================
+   STOP
+   ========================================================= */
 
 function stopCooldown(id){
 
- if(state[id].interval){
-  clearInterval(state[id].interval);
- }
+  if(state[id].interval){
 
- state[id].interval=null;
- state[id].cooldown=null;
- state[id].paused=false;
- state[id].run=null;
- state[id].stage=-1;
+    clearInterval(
+      state[id].interval
+    );
+  }
 
- document
-  .getElementById(id+"-cooldown")
-  .classList.remove("active");
+  state[id].interval = null;
+  state[id].cooldown = null;
+  state[id].paused = false;
+  state[id].run = null;
+  state[id].stage = -1;
 
- document
-  .getElementById(id+"-run")
-  .classList.add("active");
+  if(id === "casino"){
+    state[id].approach = null;
+  }
 
- document
-  .getElementById(id+"-stage")
-  .innerHTML="";
 
- updateProgress(id);
+  /*
+   Return the heist to its initial
+   selectable state.
+  */
+
+  document
+    .getElementById(id+"-cooldown")
+    .classList.remove("active");
+
+  document
+    .getElementById(id+"-run")
+    .classList.add("active");
+
+  document
+    .getElementById(id+"-stage")
+    .innerHTML = "";
+
+  document
+    .getElementById(id+"-status")
+    .textContent = "Cooling down";
+
+  document
+    .getElementById(id+"-replay")
+    .style.display = "none";
+
+
+  state[id].open = true;
+
+  updateProgress(id);
 }
 
+
+/* =========================================================
+   NEW RUN
+   ========================================================= */
 
 function newRun(id){
 
- if(state[id].interval){
-  clearInterval(state[id].interval);
- }
+  if(state[id].interval){
 
- state[id].interval=null;
- state[id].cooldown=null;
- state[id].paused=false;
- state[id].run=null;
- state[id].stage=-1;
+    clearInterval(
+      state[id].interval
+    );
+  }
 
- if(id==="casino"){
-  state[id].approach=null;
- }
+  state[id].interval = null;
+  state[id].cooldown = null;
+  state[id].paused = false;
+  state[id].run = null;
+  state[id].stage = -1;
 
- document
-  .getElementById(id+"-cooldown")
-  .classList.remove("active");
+  if(id === "casino"){
+    state[id].approach = null;
+  }
 
- document
-  .getElementById(id+"-run")
-  .classList.add("active");
 
- document
-  .getElementById(id+"-stage")
-  .innerHTML="";
+  document
+    .getElementById(id+"-cooldown")
+    .classList.remove("active");
 
- document
-  .getElementById(id+"-status")
-  .textContent="Cooling down";
+  document
+    .getElementById(id+"-run")
+    .classList.add("active");
 
- updateProgress(id);
+  document
+    .getElementById(id+"-stage")
+    .innerHTML = "";
+
+  document
+    .getElementById(id+"-status")
+    .textContent = "Cooling down";
+
+  document
+    .getElementById(id+"-replay")
+    .style.display = "none";
+
+  state[id].open = true;
+
+  updateProgress(id);
 }
 
 
-/* Initial state */
+/* =========================================================
+   INITIAL STATE
+   ========================================================= */
 
 updateProgress("cayo");
 updateProgress("casino");
